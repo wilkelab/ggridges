@@ -10,6 +10,9 @@ ggridges 0.5.7.9000
   The new `min_obs` argument sets the minimum group size for which a density is
   computed (default 3; set to 1 to also estimate densities for one- and
   two-observation groups) (#105).
+- Density ridgeline geoms use one y unit as the reference spacing when there
+  is a single baseline. This keeps a single ridge visible when its density
+  values are small (#100).
 
 
 ggridges 0.5.7

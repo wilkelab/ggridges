@@ -112,20 +112,18 @@ ridgeline_internal_scale <- function(data, panel_scaling) {
     x <- x[is.finite(x) & x > 0]
     if (length(x) == 0) NA_real_ else max(x)
   }
-  yrange <- max(data$y) - min(data$y)
   n <- length(unique(data$y))
-  if (n < 2) {
-    hmax <- finite_pos_max(data$height)
-    iscale <- 1
-  } else if (isTRUE(panel_scaling)) {
+  # A single baseline has no measured spacing, so use one y unit.
+  yrange <- if (n < 2) 1 else max(data$y) - min(data$y)
+  intervals <- max(n - 1, 1)
+  if (isTRUE(panel_scaling)) {
     heights <- split(data$height, data$PANEL)
     max_heights <- vapply(heights, finite_pos_max, numeric(1))
     hmax <- max_heights[data$PANEL]
-    iscale <- yrange / ((n - 1) * hmax)
   } else {
     hmax <- finite_pos_max(data$height)
-    iscale <- yrange / ((n - 1) * hmax)
   }
+  iscale <- yrange / (intervals * hmax)
   # no positive finite height: draw at baseline (scale 1, min_height 0)
   iscale[!is.finite(iscale)] <- 1
   hmax[!is.finite(hmax)] <- 0
